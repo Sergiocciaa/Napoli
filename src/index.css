@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-serif: "Fraunces", Georgia, serif;
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #F9F6F0;
+    color: #1B1917;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Sound wave equalizer animation (compositor-only transform) */
+@keyframes wave-pulse {
+  0%, 100% {
+    transform: scaleY(0.35);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.audio-bar {
+  transform-origin: bottom;
+  animation: wave-pulse 1.05s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.audio-bar-delay-1 {
+  animation-delay: 0.15s;
+}
+
+.audio-bar-delay-2 {
+  animation-delay: 0.32s;
+}
+
+.audio-bar-delay-3 {
+  animation-delay: 0.48s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .audio-bar {
+    animation: none;
+    transform: scaleY(0.7);
+  }
+}
+
+/* Hide scrollbars cleanly for horizontal filter rails on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

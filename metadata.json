@@ -1,0 +1,6 @@
+{
+  "name": "Partenope Sonora — Audioguida di Napoli",
+  "description": "Audioguida multimediale interattiva alla scoperta dei monumenti, della storia e della gastronomia di Napoli.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
