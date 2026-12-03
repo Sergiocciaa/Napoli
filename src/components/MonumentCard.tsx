@@ -8,6 +8,7 @@ interface MonumentCardProps {
   isPlaying: boolean;
   onPlay: (monument: MonumentItem) => void;
   onOpenDetails: (monument: MonumentItem) => void;
+  onViewOnMap?: (monument: MonumentItem) => void;
 }
 
 export function MonumentCard({
@@ -16,6 +17,7 @@ export function MonumentCard({
   isPlaying,
   onPlay,
   onOpenDetails,
+  onViewOnMap,
 }: MonumentCardProps) {
   return (
     <article
@@ -77,17 +79,29 @@ export function MonumentCard({
           </button>
 
           <div className="flex items-center gap-1.5">
-            <a
-              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                `${monument.name} ${monument.address}`
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Apri ${monument.name} su Google Maps`}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[#E4DDD0] text-[#5C564E] hover:bg-[#F5F1E8] hover:text-[#1B1917] transition-colors"
-            >
-              <MapPin className="h-4 w-4" aria-hidden="true" />
-            </a>
+            {onViewOnMap ? (
+              <button
+                type="button"
+                onClick={() => onViewOnMap(monument)}
+                aria-label={`Mostra ${monument.name} sulla mappa`}
+                title="Vedi sulla mappa"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[#E4DDD0] text-[#5C564E] hover:bg-[#F5F1E8] hover:text-[#134B70] transition-colors"
+              >
+                <MapPin className="h-4 w-4" aria-hidden="true" />
+              </button>
+            ) : (
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                  `${monument.name} ${monument.address}`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Apri ${monument.name} su Google Maps`}
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[#E4DDD0] text-[#5C564E] hover:bg-[#F5F1E8] hover:text-[#1B1917] transition-colors"
+              >
+                <MapPin className="h-4 w-4" aria-hidden="true" />
+              </a>
+            )}
 
             <button
               type="button"

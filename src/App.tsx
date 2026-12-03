@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Compass,
   Headphones,
   Landmark,
+  MapPin,
   Search,
   UtensilsCrossed,
   X,
@@ -10,6 +11,7 @@ import {
 import { DetailModal } from './components/DetailModal';
 import { GastronomyCard } from './components/GastronomyCard';
 import { MonumentCard } from './components/MonumentCard';
+import { NaplesMapView } from './components/NaplesMapView';
 import { StickyAudioPlayer } from './components/StickyAudioPlayer';
 import { GASTRONOMY_CATEGORIES, GASTRONOMY_SPOTS } from './data/gastronomy';
 import { MONUMENTS, NEIGHBORHOOD_ZONES } from './data/monuments';
@@ -20,7 +22,7 @@ import {
   NeighborhoodZone,
 } from './types/guide';
 
-type ActiveSection = 'monuments' | 'gastronomy';
+type ActiveSection = 'monuments' | 'gastronomy' | 'map';
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<ActiveSection>('monuments');
@@ -32,8 +34,16 @@ export default function App() {
   >('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [modalItem, setModalItem] = useState<GuideItem | null>(null);
+  const [focusedMapItem, setFocusedMapItem] = useState<GuideItem | null>(null);
+  const [quotaExceeded, setQuotaExceeded] = useState(false);
 
   const speech = useSpeechGuide();
+
+  useEffect(() => {
+    const handleQuota = () => setQuotaExceeded(true);
+    window.addEventListener('gmp-quota-exceeded', handleQuota);
+    return () => window.removeEventListener('gmp-quota-exceeded', handleQuota);
+  }, []);
 
   const filteredMonuments = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -103,12 +113,41 @@ export default function App() {
     }
   };
 
+  const handleViewOnMap = (item: GuideItem) => {
+    setSelectedNeighborhood('all');
+    setSearchQuery('');
+    setFocusedMapItem(item);
+    setActiveSection('map');
+    window.setTimeout(() => {
+      document
+        .getElementById('map-section')
+        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  };
+
   return (
     <div
       className={`min-h-screen bg-[#F9F6F0] text-[#1B1917] ${
         speech.activeItem ? 'pb-28' : 'pb-12'
       }`}
     >
+      {quotaExceeded && (
+        <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
+          <span>
+            Google Maps Platform quota reached. If you are the app owner, visit{' '}
+            <a
+              href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline font-semibold text-amber-950 hover:text-amber-800"
+            >
+              maps developer site
+            </a>{' '}
+            for instructions to update your account.
+          </span>
+        </div>
+      )}
+
       {/* Top Bar: 3-zone editorial navigation */}
       <header className="border-b border-[#E4DDD0] bg-[#F9F6F0]">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 sm:gap-8 px-4 py-3.5 sm:px-6 lg:px-8">
@@ -149,6 +188,18 @@ export default function App() {
               }`}
             >
               Dove Mangiare
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveSection('map')}
+              className={`inline-flex items-center gap-1.5 min-h-[44px] border-b-2 px-1 transition-colors whitespace-nowrap shrink-0 ${
+                activeSection === 'map'
+                  ? 'border-[#134B70] text-[#134B70] font-semibold'
+                  : 'border-transparent text-[#5C564E] hover:text-[#1B1917]'
+              }`}
+            >
+              <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Mappa di Napoli</span>
             </button>
           </nav>
 
@@ -191,28 +242,28 @@ export default function App() {
               <div
                 role="tablist"
                 aria-label="Scegli percorso"
-                className="inline-flex w-full sm:w-auto rounded-xl bg-[#EFEAE0] p-1"
+                className="flex flex-wrap sm:inline-flex w-full sm:w-auto gap-1 rounded-xl bg-[#EFEAE0] p-1"
               >
                 <button
                   type="button"
                   role="tab"
                   aria-selected={activeSection === 'monuments'}
                   onClick={() => setActiveSection('monuments')}
-                  className={`flex-1 sm:flex-initial inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap ${
+                  className={`flex-1 sm:flex-initial inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap ${
                     activeSection === 'monuments'
                       ? 'bg-white text-[#134B70] shadow-sm'
                       : 'text-[#5C564E] hover:text-[#1B1917]'
                   }`}
                 >
                   <Landmark className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Monumenti & Tappe ({MONUMENTS.length})</span>
+                  <span>Monumenti ({MONUMENTS.length})</span>
                 </button>
                 <button
                   type="button"
                   role="tab"
                   aria-selected={activeSection === 'gastronomy'}
                   onClick={() => setActiveSection('gastronomy')}
-                  className={`flex-1 sm:flex-initial inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap ${
+                  className={`flex-1 sm:flex-initial inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap ${
                     activeSection === 'gastronomy'
                       ? 'bg-white text-[#B54B2B] shadow-sm'
                       : 'text-[#5C564E] hover:text-[#1B1917]'
@@ -220,6 +271,20 @@ export default function App() {
                 >
                   <UtensilsCrossed className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>Dove Mangiare ({GASTRONOMY_SPOTS.length})</span>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeSection === 'map'}
+                  onClick={() => setActiveSection('map')}
+                  className={`w-full sm:w-auto sm:flex-initial inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap ${
+                    activeSection === 'map'
+                      ? 'bg-white text-[#134B70] shadow-sm'
+                      : 'text-[#5C564E] hover:text-[#1B1917]'
+                  }`}
+                >
+                  <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>Mappa di Napoli</span>
                 </button>
               </div>
             </div>
@@ -287,9 +352,11 @@ export default function App() {
                   ? `${filteredMonuments.length} ${
                       filteredMonuments.length === 1 ? 'tappa' : 'tappe'
                     }`
-                  : `${filteredGastronomy.length} ${
-                      filteredGastronomy.length === 1 ? 'locale' : 'locali'
-                    }`}
+                  : activeSection === 'gastronomy'
+                    ? `${filteredGastronomy.length} ${
+                        filteredGastronomy.length === 1 ? 'locale' : 'locali'
+                      }`
+                    : `${filteredMonuments.length + filteredGastronomy.length} punti`}
               </span>
               {(selectedNeighborhood !== 'all' ||
                 selectedFoodCategory !== 'all' ||
@@ -376,8 +443,22 @@ export default function App() {
           </div>
         </section>
 
-        {/* Cards Grid */}
-        {activeSection === 'monuments' ? (
+        {/* Cards Grid OR Interactive Naples Map */}
+        {activeSection === 'map' ? (
+          <section id="map-section" aria-label="Mappa interattiva di Napoli">
+            <NaplesMapView
+              monuments={filteredMonuments}
+              gastronomy={filteredGastronomy}
+              activeItem={speech.activeItem}
+              isPlaying={speech.isPlaying}
+              isPaused={speech.isPaused}
+              focusedItem={focusedMapItem}
+              onPlayItem={speech.playItem}
+              onOpenDetails={(item) => setModalItem(item)}
+              onClearFocus={() => setFocusedMapItem(null)}
+            />
+          </section>
+        ) : activeSection === 'monuments' ? (
           filteredMonuments.length > 0 ? (
             <section
               aria-label="Elenco monumenti e tappe culturali"
@@ -395,6 +476,7 @@ export default function App() {
                     isPlaying={isPlaying}
                     onPlay={speech.playItem}
                     onOpenDetails={(item) => setModalItem(item)}
+                    onViewOnMap={handleViewOnMap}
                   />
                 );
               })}
@@ -419,6 +501,7 @@ export default function App() {
                   isPlaying={isPlaying}
                   onPlay={speech.playItem}
                   onOpenDetails={(item) => setModalItem(item)}
+                  onViewOnMap={handleViewOnMap}
                 />
               );
             })}
@@ -454,6 +537,7 @@ export default function App() {
         activeSentenceIndex={speech.activeSentenceIndex}
         onClose={() => setModalItem(null)}
         onPlayItem={speech.playItem}
+        onViewOnMap={handleViewOnMap}
       />
 
       {/* Persistent Sticky Bottom Audio Player */}

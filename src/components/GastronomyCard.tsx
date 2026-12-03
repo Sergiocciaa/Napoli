@@ -8,6 +8,7 @@ interface GastronomyCardProps {
   isPlaying: boolean;
   onPlay: (spot: GastronomyItem) => void;
   onOpenDetails: (spot: GastronomyItem) => void;
+  onViewOnMap?: (spot: GastronomyItem) => void;
 }
 
 export function GastronomyCard({
@@ -16,6 +17,7 @@ export function GastronomyCard({
   isPlaying,
   onPlay,
   onOpenDetails,
+  onViewOnMap,
 }: GastronomyCardProps) {
   return (
     <article
@@ -80,17 +82,29 @@ export function GastronomyCard({
           </button>
 
           <div className="flex items-center gap-1.5">
-            <a
-              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                spot.mapsQuery
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Apri ${spot.name} su Google Maps`}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[#E4DDD0] text-[#5C564E] hover:bg-[#F5F1E8] hover:text-[#1B1917] transition-colors"
-            >
-              <MapPin className="h-4 w-4" aria-hidden="true" />
-            </a>
+            {onViewOnMap ? (
+              <button
+                type="button"
+                onClick={() => onViewOnMap(spot)}
+                aria-label={`Mostra ${spot.name} sulla mappa`}
+                title="Vedi sulla mappa"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[#E4DDD0] text-[#5C564E] hover:bg-[#F5F1E8] hover:text-[#B54B2B] transition-colors"
+              >
+                <MapPin className="h-4 w-4" aria-hidden="true" />
+              </button>
+            ) : (
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                  spot.mapsQuery
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Apri ${spot.name} su Google Maps`}
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[#E4DDD0] text-[#5C564E] hover:bg-[#F5F1E8] hover:text-[#1B1917] transition-colors"
+              >
+                <MapPin className="h-4 w-4" aria-hidden="true" />
+              </a>
+            )}
 
             <button
               type="button"

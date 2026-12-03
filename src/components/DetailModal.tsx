@@ -20,6 +20,7 @@ interface DetailModalProps {
   activeSentenceIndex: number;
   onClose: () => void;
   onPlayItem: (item: GuideItem) => void;
+  onViewOnMap?: (item: GuideItem) => void;
 }
 
 function splitSentences(text: string): string[] {
@@ -36,6 +37,7 @@ export function DetailModal({
   activeSentenceIndex,
   onClose,
   onPlayItem,
+  onViewOnMap,
 }: DetailModalProps) {
   useEffect(() => {
     if (!item) return;
@@ -157,15 +159,30 @@ export function DetailModal({
                   <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span className="truncate max-w-[230px] sm:max-w-xs">{item.address}</span>
                 </div>
-                <a
-                  href={mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-white/95 px-3 py-1.5 text-xs font-semibold text-[#1B1917] hover:bg-white transition-colors whitespace-nowrap shrink-0"
-                >
-                  <span>Google Maps</span>
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
+                <div className="flex items-center gap-1.5">
+                  {onViewOnMap && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onViewOnMap(item);
+                        onClose();
+                      }}
+                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#134B70] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0E3A57] transition-colors whitespace-nowrap shrink-0"
+                    >
+                      <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Vedi su Mappa</span>
+                    </button>
+                  )}
+                  <a
+                    href={mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-white/95 px-3 py-1.5 text-xs font-semibold text-[#1B1917] hover:bg-white transition-colors whitespace-nowrap shrink-0"
+                  >
+                    <span>Google Maps</span>
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </div>
               </div>
             </div>
 
