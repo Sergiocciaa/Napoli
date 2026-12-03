@@ -706,7 +706,9 @@ function NaplesMapInner({
 }
 
 export function NaplesMapView(props: NaplesMapViewProps) {
-  const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined;
+  const apiKey = (
+    import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined
+  )?.trim();
   const [layerFilter, setLayerFilter] = useState<MapLayerFilter>(
     props.initialLayer ?? 'monuments'
   );
@@ -729,23 +731,176 @@ export function NaplesMapView(props: NaplesMapViewProps) {
   }, [layerFilter, props.monuments, props.gastronomy]);
 
   if (!apiKey) {
+    const isGitHubPages =
+      typeof window !== 'undefined' &&
+      window.location.hostname.endsWith('github.io');
+
     return (
-      <div className="rounded-2xl border border-[#E4DDD0] bg-white p-8 text-center space-y-2">
-        <MapPin
-          className="mx-auto h-8 w-8 text-[#134B70]"
-          aria-hidden="true"
-        />
-        <h3 className="font-display text-lg font-semibold text-[#1B1917]">
-          Chiave Google Maps non configurata
-        </h3>
-        <p className="mx-auto max-w-md text-sm text-[#5C564E]">
-          Per visualizzare la mappa interattiva di Napoli in questa distribuzione,
-          imposta la variabile d’ambiente{' '}
-          <code className="rounded bg-[#F5F1E8] px-1.5 py-0.5 text-xs">
-            VITE_GOOGLE_MAPS_API_KEY
-          </code>
-          .
-        </p>
+      <div className="space-y-4">
+        <div className="rounded-2xl border border-[#E4DDD0] bg-white p-6 space-y-3">
+          <div className="flex items-start gap-3">
+            <MapPin
+              className="mt-0.5 h-6 w-6 shrink-0 text-[#134B70]"
+              aria-hidden="true"
+            />
+            <div className="space-y-1.5">
+              <h3 className="font-display text-lg font-semibold text-[#1B1917]">
+                Attivazione della mappa Google Maps
+              </h3>
+              {isGitHubPages ? (
+                <p className="text-sm text-[#46413A] leading-relaxed">
+                  Su GitHub Pages devi aggiungere la chiave{' '}
+                  <code className="rounded bg-[#F5F1E8] px-1.5 py-0.5 text-xs font-semibold">
+                    VITE_GOOGLE_MAPS_API_KEY
+                  </code>{' '}
+                  (copiandola dal pannello <strong>Secrets</strong> di AI
+                  Studio) in{' '}
+                  <strong>
+                    Settings → Secrets and variables → Actions → New repository
+                    secret
+                  </strong>{' '}
+                  su GitHub, poi rilanciare il workflow{' '}
+                  <strong>Deploy to GitHub Pages</strong>.
+                </p>
+              ) : (
+                <p className="text-sm text-[#46413A] leading-relaxed">
+                  La chiave{' '}
+                  <code className="rounded bg-[#F5F1E8] px-1.5 py-0.5 text-xs font-semibold">
+                    VITE_GOOGLE_MAPS_API_KEY
+                  </code>{' '}
+                  non è ancora caricata in questa sessione: ricarica la pagina
+                  principale di AI Studio (o verifica il pannello{' '}
+                  <strong>Secrets</strong> nella barra laterale) per rendere
+                  attiva la variabile d’ambiente.
+                </p>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <div className="rounded-2xl border border-[#E4DDD0] bg-white overflow-hidden">
+          <div className="border-b border-[#E4DDD0] bg-[#F9F6F0] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 className="font-display text-sm font-semibold text-[#1B1917]">
+                Tappe disponibili per l’ascolto ({combinedItems.length})
+              </h4>
+              <p className="text-[11px] text-[#5C564E]">
+                Puoi ascoltare ogni tappa o aprire la posizione su Google Maps
+              </p>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setLayerFilter('all')}
+                className={`min-h-[34px] rounded-lg px-2.5 text-xs font-semibold ${
+                  layerFilter === 'all'
+                    ? 'bg-[#1B1917] text-white'
+                    : 'bg-white border border-[#E4DDD0] text-[#46413A]'
+                }`}
+              >
+                Tutti
+              </button>
+              <button
+                type="button"
+                onClick={() => setLayerFilter('monuments')}
+                className={`min-h-[34px] rounded-lg px-2.5 text-xs font-semibold ${
+                  layerFilter === 'monuments'
+                    ? 'bg-[#134B70] text-white'
+                    : 'bg-white border border-[#E4DDD0] text-[#134B70]'
+                }`}
+              >
+                Monumenti
+              </button>
+              <button
+                type="button"
+                onClick={() => setLayerFilter('gastronomy')}
+                className={`min-h-[34px] rounded-lg px-2.5 text-xs font-semibold ${
+                  layerFilter === 'gastronomy'
+                    ? 'bg-[#B54B2B] text-white'
+                    : 'bg-white border border-[#E4DDD0] text-[#B54B2B]'
+                }`}
+              >
+                Dove Mangiare
+              </button>
+            </div>
+          </div>
+
+          <div className="max-h-[420px] overflow-y-auto divide-y divide-[#EFEAE0]">
+            {combinedItems.map((item) => {
+              const isMonument = item.kind === 'monument';
+              const isThisPlaying =
+                props.activeItem?.id === item.id &&
+                props.isPlaying &&
+                !props.isPaused;
+              return (
+                <div
+                  key={item.id}
+                  className="p-3.5 flex items-center justify-between gap-3 hover:bg-[#FAF7F2]"
+                >
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-medium text-[#5C564E]">
+                      <span
+                        className={
+                          isMonument ? 'text-[#134B70]' : 'text-[#B54B2B]'
+                        }
+                      >
+                        {isMonument ? item.neighborhood : item.category}
+                      </span>
+                      {' · '}
+                      {item.subZone}
+                    </p>
+                    <p className="font-display text-sm font-semibold text-[#1B1917] truncate">
+                      {item.name}
+                    </p>
+                    <p className="text-[11px] text-[#5C564E] truncate">
+                      {item.address}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <a
+                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                        isMonument
+                          ? `${item.name} ${item.address}`
+                          : item.mapsQuery
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Apri ${item.name} su Google Maps`}
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E4DDD0] text-[#5C564E] hover:bg-white hover:text-[#1B1917]"
+                    >
+                      <MapPin className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => props.onOpenDetails(item)}
+                      aria-label={`Apri scheda di ${item.name}`}
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E4DDD0] text-[#5C564E] hover:bg-white hover:text-[#1B1917]"
+                    >
+                      <BookOpen className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => props.onPlayItem(item)}
+                      aria-label={`Ascolta ${item.name}`}
+                      className={`inline-flex h-9 w-9 items-center justify-center rounded-lg text-white ${
+                        isMonument
+                          ? 'bg-[#134B70] hover:bg-[#0E3A57]'
+                          : 'bg-[#B54B2B] hover:bg-[#963C21]'
+                      }`}
+                    >
+                      {isThisPlaying ? (
+                        <Pause className="h-3.5 w-3.5 fill-current" />
+                      ) : (
+                        <Play className="h-3.5 w-3.5 fill-current" />
+                      )}
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
       </div>
     );
   }
