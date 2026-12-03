@@ -228,7 +228,7 @@ export default function App() {
           <div className="lg:col-span-5">
             <div className="relative h-56 sm:h-72 lg:h-full min-h-[220px] overflow-hidden rounded-2xl border border-[#E4DDD0] bg-[#EBE5D9]">
               <img
-                src="/images/napoli/img_48.jpg"
+                src="./images/napoli/img_48.jpg"
                 alt="Panorama sul Golfo di Napoli e sul Vesuvio"
                 referrerPolicy="no-referrer"
                 className="h-full w-full object-cover"
@@ -436,7 +436,7 @@ export default function App() {
             · Guida multimediale di Napoli e itinerari gastronomici.
           </p>
           <a
-            href="/assets/aistudio/napoli_36e92c15.pdf"
+            href="./assets/aistudio/napoli_36e92c15.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="font-medium text-[#134B70] hover:underline"

@@ -23,7 +23,7 @@ export const GASTRONOMY_SPOTS: GastronomyItem[] = [
       'Nel cuore pulsante di Via dei Tribunali, tra profumo di legna ardente e voci del decumano maggiore, la pizzeria di Gino Sorbillo è un vero rito collettivo. Qui l’impasto cresce lentamente con farine biologiche e viene steso fino a debordare dal piatto, secondo la tradizione della pizza a ruota di carro. La Margherita classica, con pomodoro San Marzano, fiordilatte di Agerola e basilico fresco, racchiude l’essenza stessa di Napoli in un morso leggero e profumatissimo.',
     estimatedSeconds: '35 sec',
     imageKeyword: 'Gino Sorbillo Via dei Tribunali Naples pizza',
-    imageUrl: '/images/napoli/img_45.jpg',
+    imageUrl: './images/napoli/img_45.jpg',
     mapsQuery: 'Gino e Toto Sorbillo Via dei Tribunali Napoli',
   },
   {
@@ -41,7 +41,7 @@ export const GASTRONOMY_SPOTS: GastronomyItem[] = [
       'Fondata dalla famiglia Condurro alla fine dell’Ottocento, Da Michele è considerata la cattedrale essenziale della pizza napoletana. Tra le pareti rivestite di marmo bianco e l’odore intenso del forno a legna, il menù rifiuta ogni distrazione moderna: solo Marinara e Margherita, preparate con gesti tramandati da cinque generazioni. La Marinara, con aglio, origano di montagna e pomodoro schiacciato, dimostra quanto la semplicità assoluta possa diventare pura arte gastronomica.',
     estimatedSeconds: '35 sec',
     imageKeyword: 'Antica Pizzeria Da Michele Naples',
-    imageUrl: '/images/napoli/img_32.jpg',
+    imageUrl: './images/napoli/img_32.jpg',
     mapsQuery: 'Antica Pizzeria Da Michele Via Cesare Sersale Napoli',
   },
   {
@@ -59,7 +59,7 @@ export const GASTRONOMY_SPOTS: GastronomyItem[] = [
       'Basta avvicinarsi al banco su strada di Di Matteo per essere avvolti dal calore dorato della friggitoria napoletana. Qui il cibo di strada raggiunge livelli leggendari con la frittatina di pasta, un piccolo scrigno croccante fuori e cremoso dentro fatto con bucatini, besciamella, piselli e carne macinata, accanto ai crocchè di patate fresche e alla pizza ripiegata a portafoglio. È la pausa perfetta per continuare a camminare tra le chiese e i vicoli del centro antico.',
     estimatedSeconds: '35 sec',
     imageKeyword: 'Di Matteo Friggitoria Via dei Tribunali Naples',
-    imageUrl: '/images/napoli/img_42.jpg',
+    imageUrl: './images/napoli/img_42.jpg',
     mapsQuery: 'Pizzeria Di Matteo Via dei Tribunali Napoli',
   },
   {
@@ -77,7 +77,7 @@ export const GASTRONOMY_SPOTS: GastronomyItem[] = [
       'A due passi da Piazza San Domenico Maggiore, Tandem è interamente dedicato al mito domenicale delle famiglie partenopee: il vero ragù napoletano. Come insegnava Eduardo De Filippo, il ragù non si fa in fretta, ma deve pippiare a fuoco bassissimo per almeno sei ore finché la carne non si scioglie in una salsa densa, scura e vellutata. Potete gustarlo sugli ziti spezzati a mano oppure dentro il celebre cuzzetiello, l’estremità scavata del pane cafone colma di sugo fumante e polpette.',
     estimatedSeconds: '38 sec',
     imageKeyword: 'Tandem Ragu Napoletano Spaccanapoli Naples',
-    imageUrl: '/images/napoli/img_40.jpg',
+    imageUrl: './images/napoli/img_40.jpg',
     mapsQuery: 'Tandem Ragu Via Giovanni Paladino Napoli',
   },
   {
@@ -95,7 +95,7 @@ export const GASTRONOMY_SPOTS: GastronomyItem[] = [
       'Affacciata sull’elegante Piazza San Domenico Maggiore fin dal mille novecento cinque, la pasticceria Scaturchio profuma di burro, agrumi canditi e liquore al rum. Oltre ai celebri babà soffici e alle sfogliatelle ricce e frolle, qui nasce una golosità unica dalla ricetta ancora segreta: il Ministeriale, un medaglione di cioccolato fondente ripieno di crema morbida alla ricotta e liquore, inventato all’inizio del Novecento per conquistare il cuore di una famosa cantante lirica.',
     estimatedSeconds: '35 sec',
     imageKeyword: 'Pasticceria Scaturchio Naples pastry',
-    imageUrl: '/images/napoli/img_46.jpg',
+    imageUrl: './images/napoli/img_46.jpg',
     mapsQuery: 'Pasticceria Scaturchio Piazza San Domenico Maggiore Napoli',
   },
   {
@@ -113,7 +113,7 @@ export const GASTRONOMY_SPOTS: GastronomyItem[] = [
       'Entrare da Nennella, nel cuore dei Quartieri Spagnoli a ridosso di Via Toledo, significa immergersi in uno spettacolo teatrale quanto in una trattoria. Tra canti improvvisati dei camerieri, battute scherzose e piatti generosi che volano sui tavoli, arriva la regina indiscussa della cucina povera napoletana: la pasta mista con patate e provola, densa, filante e profumata di pepe nero e crosta di formaggio. Un’esperienza verace e gioiosa che racconta l’anima popolare della città.',
     estimatedSeconds: '36 sec',
     imageKeyword: 'Trattoria Da Nennella Quartieri Spagnoli Naples',
-    imageUrl: '/images/napoli/img_22.jpg',
+    imageUrl: './images/napoli/img_22.jpg',
     mapsQuery: 'Trattoria Da Nennella Napoli',
   },
   {
@@ -131,7 +131,7 @@ export const GASTRONOMY_SPOTS: GastronomyItem[] = [
       'A pochi metri dal Teatro San Carlo e da Piazza del Plebiscito, il piccolo chiosco dedicato a Zia Esterina celebra uno dei simboli più amati dello street food partenopeo: la pizza fritta. Nata nei vicoli del dopoguerra quando i forni a legna scarseggiavano e le donne friggevano la pasta davanti ai bassi, questa mezzaluna dorata e gonfia racchiude un ripieno generoso di ricotta fresca, provola affumicata, pepe nero e cicoli di maiale. Croccante e asciutta al primo morso, è una delizia intramontabile.',
     estimatedSeconds: '36 sec',
     imageKeyword: 'Pizza Fritta Zia Esterina Sorbillo Naples',
-    imageUrl: '/images/napoli/img_28.jpg',
+    imageUrl: './images/napoli/img_28.jpg',
     mapsQuery: 'Antica Pizza Fritta da Zia Esterina Sorbillo Piazza Trieste e Trento Napoli',
   },
   {
@@ -149,7 +149,7 @@ export const GASTRONOMY_SPOTS: GastronomyItem[] = [
       'Inaugurato nel mille ottocento sessanta a due passi da Piazza del Plebiscito e dal Palazzo Reale, il Gran Caffè Gambrinus è il salotto letterario più prestigioso di Napoli. Sotto gli stucchi dorati e gli affreschi della Belle Époque si sedevano Oscar Wilde, Gabriele D’Annunzio, Ernest Hemingway e Matilde Serao. Proprio qui sopravvive la nobile tradizione del caffè sospeso: lasciare pagato un espresso per uno sconosciuto in difficoltà. Fermatevi al banco per gustare un caffè bollente servito prima con un bicchiere d’acqua fresca e una sfogliatella frolla appena sfornata.',
     estimatedSeconds: '38 sec',
     imageKeyword: 'Gran Caffe Gambrinus Piazza del Plebiscito Naples',
-    imageUrl: '/images/napoli/img_27.jpg',
+    imageUrl: './images/napoli/img_27.jpg',
     mapsQuery: 'Gran Caffe Gambrinus Napoli',
   },
   {
@@ -167,7 +167,7 @@ export const GASTRONOMY_SPOTS: GastronomyItem[] = [
       'Nel cuore vivace del mercato della Pignasecca, tra i banchi di frutta e pesce più antichi della città, la storica Friggitoria Fiorenzano sfrigola ininterrottamente dal mille novecento trentadue. Qui potete ordinare il celebre cuoppo, il cono di carta paglia che assorbe l’olio e custodisce un piccolo tesoro croccante di zeppoline cresciute, crocchè, palle di riso e triangoli di polenta fritta chiamati scagliozzi. Mangiare un cuoppo caldo tra le voci del mercato è il modo più autentico di vivere la pausa pranzo napoletana.',
     estimatedSeconds: '35 sec',
     imageKeyword: 'Pignasecca Market Street Food Cuoppo Naples',
-    imageUrl: '/images/napoli/img_22.jpg',
+    imageUrl: './images/napoli/img_22.jpg',
     mapsQuery: 'Friggitoria Fiorenzano Pignasecca Napoli',
   },
   {
@@ -185,7 +185,7 @@ export const GASTRONOMY_SPOTS: GastronomyItem[] = [
       'Nel cuore vibrante del Rione Sanità, davanti a una piccola edicola votiva dedicata a tre santi, la famiglia Oliva sforna pizze dal mille novecento cinquantuno. Oggi Ciro Oliva unisce con grande sensibilità le ricette della nonna Concettina alle eccellenze dei presidi campani, dai pomodorini del piennolo al conciato romano. Tra un assaggio di pizza fritta leggera e impasti soffici e profumati, si respira tutta la rinascita culturale e sociale di uno dei quartieri più amati di Napoli.',
     estimatedSeconds: '35 sec',
     imageKeyword: 'Concettina ai Tre Santi Rione Sanita Naples',
-    imageUrl: '/images/napoli/img_21.jpg',
+    imageUrl: './images/napoli/img_21.jpg',
     mapsQuery: 'Pizzeria Concettina ai Tre Santi Napoli',
   },
   {
@@ -203,7 +203,7 @@ export const GASTRONOMY_SPOTS: GastronomyItem[] = [
       'A pochi metri dai palazzi barocchi di Ferdinando Sanfelice, la Pasticceria Poppella ha firmato uno dei nuovi classici della pasticceria napoletana contemporanea: il Fiocco di Neve. Nato dalla creatività di Ciro Scognamillo nel duemila quindici, questo piccolo panetto di pasta brioche incredibilmente soffice nasconde un cuore vellutato di crema di latte, ricotta di pecora fresca e un tocco segreto di vaniglia. Servito leggermente fresco e spolverato di zucchero a velo, si scioglie letteralmente in bocca.',
     estimatedSeconds: '35 sec',
     imageKeyword: 'Pasticceria Poppella Fiocco di Neve Naples',
-    imageUrl: '/images/napoli/img_46.jpg',
+    imageUrl: './images/napoli/img_46.jpg',
     mapsQuery: 'Pasticceria Poppella Via Arena alla Sanita Napoli',
   },
   {
@@ -221,7 +221,7 @@ export const GASTRONOMY_SPOTS: GastronomyItem[] = [
       'Dal mille novecento quarantatré, Mimì alla Ferrovia è uno dei templi della cucina borghese e tradizionale di Napoli, frequentato da attori, artisti e buongustai come Eduardo De Filippo e Totò. Qui la tavola celebra i sapori lenti e generosi della domenica: i peperoni imbottiti di carne, capperi e olive, le polpette al sugo e soprattutto la Genovese, un sugo bianco leggendario preparato lasciando stufare per ore montagne di cipolle ramate di Montoro insieme al taglio tenero di manzo fino a ottenere una crema dolcissima.',
     estimatedSeconds: '38 sec',
     imageKeyword: 'Mimi alla Ferrovia Naples traditional restaurant',
-    imageUrl: '/images/napoli/img_32.jpg',
+    imageUrl: './images/napoli/img_32.jpg',
     mapsQuery: 'Mimi alla Ferrovia Napoli',
   },
   {
@@ -239,7 +239,7 @@ export const GASTRONOMY_SPOTS: GastronomyItem[] = [
       'A pochi passi dal lungomare di Mergellina e dalla fontana della Sirena, il nome 50 Kalò richiama nell’antico gergo dei pizzaioli napoletani proprio l’impasto buono e perfetto. Ciro Salvo è maestro riconosciuto nell’idratazione spinta della pasta, che rende ogni disco di pizza straordinariamente leggero, scioglievole e digeribile. Oltre alla Margherita con olio extravergine campano, provate le sue pizze con verdure di stagione come i friarielli o le scarole ripassate con olive nere di Gaeta e capperi.',
     estimatedSeconds: '36 sec',
     imageKeyword: '50 Kalo Mergellina Naples pizza',
-    imageUrl: '/images/napoli/img_17.jpg',
+    imageUrl: './images/napoli/img_17.jpg',
     mapsQuery: '50 Kalo Piazza Sannazaro Napoli',
   },
   {
@@ -257,7 +257,7 @@ export const GASTRONOMY_SPOTS: GastronomyItem[] = [
       'Sotto le possenti mura di Castel dell’Ovo, il piccolo approdo ottocentesco del Borgo Marinari regala uno degli scenari più romantici per gustare la cucina di mare napoletana. Tra le barche dei pescatori ormeggiate e il profilo del Vesuvio all’orizzonte, il piatto simbolo è lo spaghetto alle vongole veraci, mantecato con aglio dolce, olio extravergine, prezzemolo fresco e acqua di cottura marina, seguito dal pescato del giorno cucinato all’acqua pazza con pomodorini del piennolo.',
     estimatedSeconds: '35 sec',
     imageKeyword: 'Borgo Marinari Castel dell Ovo Naples seafood',
-    imageUrl: '/images/napoli/img_18.jpg',
+    imageUrl: './images/napoli/img_18.jpg',
     mapsQuery: 'Borgo Marinari Napoli',
   },
   {
@@ -275,7 +275,7 @@ export const GASTRONOMY_SPOTS: GastronomyItem[] = [
       'Dal mille novecento cinquantadue lo Chalet Ciro sul lungomare di Mergellina è una tappa fissa delle passeggiate vista mare. Accanto ai gelati artigianali e al caffè espresso, la protagonista assoluta del banco è la graffa napoletana: una soffice ciambella preparata con patate lesse nell’impasto, fritta al momento fino a diventare dorata e passata ancora calda nello zucchero semolato. Gustarla appena fatta mentre il sole tramonta dietro la collina di Posillipo è un piccolo rito di felicità partenopea.',
     estimatedSeconds: '34 sec',
     imageKeyword: 'Chalet Ciro Mergellina Naples graffa',
-    imageUrl: '/images/napoli/img_14.jpg',
+    imageUrl: './images/napoli/img_14.jpg',
     mapsQuery: 'Chalet Ciro Via Caracciolo Napoli',
   },
   {
@@ -293,7 +293,7 @@ export const GASTRONOMY_SPOTS: GastronomyItem[] = [
       'Aperta dal mille novecento uno come cantina di vini e trasformata in pizzeria storica, Starita a Materdei è celebre in tutto il mondo anche per aver ospitato Sophia Loren nel film L’Oro di Napoli di Vittorio De Sica. Qui va assolutamente provata la Montanara secondo la ricetta della casa: il disco di pasta viene prima fritto velocemente in olio bollente, condito con sugo di pomodoro, provola affumicata e basilico, e poi ripassato pochi secondi nel forno a legna per raggiungere una fragranza indimenticabile. Imperdibili anche gli angioletti, bastoncini di pasta fritta con pomodorini o crema di nocciole.',
     estimatedSeconds: '38 sec',
     imageKeyword: 'Pizzeria Starita a Materdei Naples',
-    imageUrl: '/images/napoli/img_06.jpg',
+    imageUrl: './images/napoli/img_06.jpg',
     mapsQuery: 'Pizzeria Starita Via Materdei Napoli',
   },
   {
@@ -311,7 +311,7 @@ export const GASTRONOMY_SPOTS: GastronomyItem[] = [
       'Tra le strade alberate del Vomero e lo storico mercato rionale di Antignano, l’atmosfera collinare invita a una sosta golosa prima o dopo la salita panoramica a San Martino. Qui le antiche botteghe sfornano i taralli napoletani tradizionali, intrecciati a mano con strutto, pepe nero e mandorle tostate, compagni inseparabili di una passeggiata sul belvedere. Nelle friggitorie di quartiere trovate inoltre panzarotti di patate e frittatine calde, perfette per ricaricare le energie davanti al panorama più ampio sul Golfo.',
     estimatedSeconds: '35 sec',
     imageKeyword: 'Vomero Antignano Naples street food taralli',
-    imageUrl: '/images/napoli/img_10.jpg',
+    imageUrl: './images/napoli/img_10.jpg',
     mapsQuery: 'Mercato di Antignano Vomero Napoli',
   },
 ];
