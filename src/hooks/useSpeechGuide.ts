@@ -102,22 +102,35 @@ export function useSpeechGuide(): SpeechGuideState {
   useEffect(() => {
     if (!speechSupported) return;
 
+    const synth = window.speechSynthesis;
     const loadVoices = () => {
-      const list = window.speechSynthesis.getVoices();
-      voicesRef.current = list;
-      const best = pickBestItalianVoice(list);
-      if (best) {
-        setSelectedVoiceName(best.name);
+      try {
+        const list = synth.getVoices();
+        voicesRef.current = list;
+        const best = pickBestItalianVoice(list);
+        if (best) {
+          setSelectedVoiceName(best.name);
+        }
+      } catch {
+        // Ignore restricted WebView speechSynthesis errors
       }
     };
 
     loadVoices();
-    window.speechSynthesis.onvoiceschanged = loadVoices;
+    try {
+      synth.addEventListener?.('voiceschanged', loadVoices);
+    } catch {
+      // Ignore if addEventListener is unavailable
+    }
 
     return () => {
       clearKeepAlive();
-      window.speechSynthesis.cancel();
-      window.speechSynthesis.onvoiceschanged = null;
+      try {
+        synth.cancel();
+        synth.removeEventListener?.('voiceschanged', loadVoices);
+      } catch {
+        // Ignore cleanup errors
+      }
     };
   }, [speechSupported, clearKeepAlive]);
 
