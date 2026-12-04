@@ -10,7 +10,11 @@ export interface SpeechGuideState {
   sentences: string[];
   speechSupported: boolean;
   selectedVoiceName: string | null;
+  activeQueueId: string | null;
+  queuePosition: number;
+  queueLength: number;
   playItem: (item: GuideItem) => void;
+  playQueue: (items: GuideItem[], queueId: string) => void;
   togglePlayPause: () => void;
   pause: () => void;
   resume: () => void;
@@ -76,6 +80,9 @@ export function useSpeechGuide(): SpeechGuideState {
   const [speed, setSpeed] = useState<PlaybackSpeed>(1);
   const [activeSentenceIndex, setActiveSentenceIndex] = useState(0);
   const [selectedVoiceName, setSelectedVoiceName] = useState<string | null>(null);
+  const [activeQueueId, setActiveQueueId] = useState<string | null>(null);
+  const [queuePosition, setQueuePosition] = useState(0);
+  const [queueLength, setQueueLength] = useState(0);
 
   const voicesRef = useRef<SpeechSynthesisVoice[]>([]);
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
@@ -83,6 +90,9 @@ export function useSpeechGuide(): SpeechGuideState {
   const keepAliveTimerRef = useRef<number | null>(null);
   const activeItemRef = useRef<GuideItem | null>(null);
   const speedRef = useRef<PlaybackSpeed>(1);
+  const queueItemsRef = useRef<GuideItem[]>([]);
+  const queueIndexRef = useRef<number>(0);
+  const queueIdRef = useRef<string | null>(null);
 
   activeItemRef.current = activeItem;
   speedRef.current = speed;
@@ -140,7 +150,31 @@ export function useSpeechGuide(): SpeechGuideState {
       if (token !== playTokenRef.current) return;
 
       if (index >= sentenceList.length) {
+        const queued = queueItemsRef.current;
+        const nextIdx = queueIndexRef.current + 1;
+        if (queued.length > 0 && nextIdx < queued.length) {
+          const nextItem = queued[nextIdx];
+          queueIndexRef.current = nextIdx;
+          setQueuePosition(nextIdx + 1);
+          const nextSentences = splitSentences(nextItem.audioScript);
+          setActiveItem(nextItem);
+          setIsPlaying(true);
+          setIsPaused(false);
+          setActiveSentenceIndex(0);
+          window.setTimeout(() => {
+            if (token !== playTokenRef.current) return;
+            speakSentenceAt(nextItem, nextSentences, 0, speedRef.current, token);
+          }, 500);
+          return;
+        }
+
         clearKeepAlive();
+        queueItemsRef.current = [];
+        queueIndexRef.current = 0;
+        queueIdRef.current = null;
+        setActiveQueueId(null);
+        setQueuePosition(0);
+        setQueueLength(0);
         setIsPlaying(false);
         setIsPaused(false);
         setActiveSentenceIndex(0);
@@ -222,6 +256,15 @@ export function useSpeechGuide(): SpeechGuideState {
     [speechSupported, clearKeepAlive, speakSentenceAt]
   );
 
+  const clearQueueState = useCallback(() => {
+    queueItemsRef.current = [];
+    queueIndexRef.current = 0;
+    queueIdRef.current = null;
+    setActiveQueueId(null);
+    setQueuePosition(0);
+    setQueueLength(0);
+  }, []);
+
   const playItem = useCallback(
     (item: GuideItem) => {
       // If clicking the currently playing item's card photo, toggle pause/resume smoothly
@@ -242,7 +285,40 @@ export function useSpeechGuide(): SpeechGuideState {
         return;
       }
 
+      clearQueueState();
       startSpeaking(item, 0, speedRef.current);
+    },
+    [isPlaying, isPaused, speechSupported, startSpeaking, clearQueueState]
+  );
+
+  const playQueue = useCallback(
+    (items: GuideItem[], queueId: string) => {
+      if (items.length === 0) return;
+
+      if (queueIdRef.current === queueId && (isPlaying || isPaused)) {
+        if (isPaused) {
+          if (speechSupported) {
+            window.speechSynthesis.resume();
+          }
+          setIsPaused(false);
+          setIsPlaying(true);
+        } else {
+          if (speechSupported) {
+            window.speechSynthesis.pause();
+          }
+          setIsPaused(true);
+          setIsPlaying(false);
+        }
+        return;
+      }
+
+      queueItemsRef.current = items;
+      queueIndexRef.current = 0;
+      queueIdRef.current = queueId;
+      setActiveQueueId(queueId);
+      setQueuePosition(1);
+      setQueueLength(items.length);
+      startSpeaking(items[0], 0, speedRef.current);
     },
     [isPlaying, isPaused, speechSupported, startSpeaking]
   );
@@ -285,6 +361,7 @@ export function useSpeechGuide(): SpeechGuideState {
   const stop = useCallback(() => {
     playTokenRef.current += 1;
     clearKeepAlive();
+    clearQueueState();
     if (speechSupported) {
       window.speechSynthesis.cancel();
     }
@@ -293,7 +370,7 @@ export function useSpeechGuide(): SpeechGuideState {
     setIsPlaying(false);
     setIsPaused(false);
     setActiveSentenceIndex(0);
-  }, [speechSupported, clearKeepAlive]);
+  }, [speechSupported, clearKeepAlive, clearQueueState]);
 
   const changeSpeed = useCallback(
     (newSpeed: PlaybackSpeed) => {
@@ -319,7 +396,11 @@ export function useSpeechGuide(): SpeechGuideState {
     sentences,
     speechSupported,
     selectedVoiceName,
+    activeQueueId,
+    queuePosition,
+    queueLength,
     playItem,
+    playQueue,
     togglePlayPause,
     pause,
     resume,

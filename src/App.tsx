@@ -4,12 +4,14 @@ import {
   Headphones,
   Landmark,
   MapPin,
+  Route,
   Search,
   UtensilsCrossed,
   X,
 } from 'lucide-react';
 import { DetailModal } from './components/DetailModal';
 import { GastronomyCard } from './components/GastronomyCard';
+import { ItinerariesView } from './components/ItinerariesView';
 import { MonumentCard } from './components/MonumentCard';
 import { NaplesMapView } from './components/NaplesMapView';
 import { StickyAudioPlayer } from './components/StickyAudioPlayer';
@@ -22,7 +24,7 @@ import {
   NeighborhoodZone,
 } from './types/guide';
 
-type ActiveSection = 'monuments' | 'gastronomy' | 'map';
+type ActiveSection = 'monuments' | 'gastronomy' | 'itineraries' | 'map';
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<ActiveSection>('monuments');
@@ -191,6 +193,18 @@ export default function App() {
             </button>
             <button
               type="button"
+              onClick={() => setActiveSection('itineraries')}
+              className={`inline-flex items-center gap-1.5 min-h-[44px] border-b-2 px-1 transition-colors whitespace-nowrap shrink-0 ${
+                activeSection === 'itineraries'
+                  ? 'border-[#134B70] text-[#134B70] font-semibold'
+                  : 'border-transparent text-[#5C564E] hover:text-[#1B1917]'
+              }`}
+            >
+              <Route className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Itinerari</span>
+            </button>
+            <button
+              type="button"
               onClick={() => setActiveSection('map')}
               className={`inline-flex items-center gap-1.5 min-h-[44px] border-b-2 px-1 transition-colors whitespace-nowrap shrink-0 ${
                 activeSection === 'map'
@@ -275,16 +289,30 @@ export default function App() {
                 <button
                   type="button"
                   role="tab"
+                  aria-selected={activeSection === 'itineraries'}
+                  onClick={() => setActiveSection('itineraries')}
+                  className={`flex-1 sm:flex-initial inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap ${
+                    activeSection === 'itineraries'
+                      ? 'bg-white text-[#134B70] shadow-sm'
+                      : 'text-[#5C564E] hover:text-[#1B1917]'
+                  }`}
+                >
+                  <Route className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>Itinerari</span>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
                   aria-selected={activeSection === 'map'}
                   onClick={() => setActiveSection('map')}
-                  className={`w-full sm:w-auto sm:flex-initial inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap ${
+                  className={`flex-1 sm:flex-initial inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap ${
                     activeSection === 'map'
                       ? 'bg-white text-[#134B70] shadow-sm'
                       : 'text-[#5C564E] hover:text-[#1B1917]'
                   }`}
                 >
                   <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Mappa di Napoli</span>
+                  <span>Mappa</span>
                 </button>
               </div>
             </div>
@@ -314,7 +342,8 @@ export default function App() {
           </div>
         </section>
 
-        {/* Search & Neighborhood / Category Filters */}
+        {/* Search & Neighborhood / Category Filters (hidden in Itinerari where day selector takes focus) */}
+        {activeSection !== 'itineraries' && (
         <section aria-label="Ricerca e filtri" className="py-6 space-y-4">
           <div className="flex flex-col md:flex-row md:items-center gap-3">
             <div className="relative flex-1">
@@ -442,9 +471,28 @@ export default function App() {
             )}
           </div>
         </section>
+        )}
 
-        {/* Cards Grid OR Interactive Naples Map */}
-        {activeSection === 'map' ? (
+        {/* Cards Grid OR Itineraries OR Interactive Naples Map */}
+        {activeSection === 'itineraries' ? (
+          <section
+            aria-label="Itinerari consigliati di 2 e 3 giorni a Napoli"
+            className="pt-6"
+          >
+            <ItinerariesView
+              activeItem={speech.activeItem}
+              isPlaying={speech.isPlaying}
+              isPaused={speech.isPaused}
+              activeQueueId={speech.activeQueueId}
+              queuePosition={speech.queuePosition}
+              queueLength={speech.queueLength}
+              onPlayItem={speech.playItem}
+              onPlayQueue={speech.playQueue}
+              onOpenDetails={(item) => setModalItem(item)}
+              onViewOnMap={handleViewOnMap}
+            />
+          </section>
+        ) : activeSection === 'map' ? (
           <section id="map-section" aria-label="Mappa interattiva di Napoli">
             <NaplesMapView
               monuments={filteredMonuments}
